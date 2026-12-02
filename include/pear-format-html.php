@@ -52,11 +52,7 @@ $GLOBALS['downloads_menu'] = [
     '/package-stats.php'   => 'Download Statistics'
 ];
 
-$GLOBALS['developer_menu'] = [
-    '/accounts.php'        => 'Account Browser',
-    '/release-upload.php'  => 'Upload Release',
-    '/package-new.php'     => 'New Package'
-];
+$GLOBALS['developer_menu'] = [];
 
 $GLOBALS['admin_menu'] = [
     '/admin/'                     => 'Overview',

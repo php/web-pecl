@@ -31,26 +31,16 @@ The packaging and distribution system used by PECL is shared with its sister,
     <a href="/package-stats.php" class="item">Download Statistics</a><br>
 </div>
 
-<?php if (!empty($authUser)): ?>
-    <h3>Developers</h3>
+<?php if (!empty($authUser) && $authUser->isAdmin()): ?>
+    <h3>Administrators</h3>
 
     <div class="indent">
-        <a href="/release-upload.php" class="item">Upload Release</a><br>
-        <a href="/package-new.php" class="item">New Package</a><br>
+        <a href="/admin" class="item">Overview</a><br>
+        <a href="/admin/package-maintainers.php" class="item">Maintainers</a><br>
+        <a href="/admin/category-manager.php" class="item">Categories</a><br>
     </div>
-
-    <?php if ($authUser->isAdmin()): ?>
-        <h3>Administrators</h3>
-
-        <div class="indent">
-            <a href="/admin" class="item">Overview</a><br>
-            <a href="/admin/package-maintainers.php" class="item">Maintainers</a><br>
-            <a href="/admin/category-manager.php" class="item">Categories</a><br>
-        </div>
-    <?php endif ?>
 <?php endif ?>
 
-<a href="/account-request.php" class="item">I want to publish my PHP Extension in PECL</a><br>
 
 <?php $this->end('content') ?>
 

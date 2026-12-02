@@ -4,6 +4,8 @@
 
 <h1>Upload New Release</h1>
 
-<p>You may no longer upload anything ,sorry! :(</p>
+    <p>PECL is now read only, so you can no longer upload new releases.</p>
+
+    <p>The replacement is &#x1F967; <a href="https://github.com/php/pie">PIE</a>.</p>
 
 <?php $this->end('content') ?>

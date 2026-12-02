@@ -52,18 +52,6 @@ $GLOBALS['downloads_menu'] = [
     '/package-stats.php'   => 'Download Statistics'
 ];
 
-$GLOBALS['developer_menu'] = [
-    '/accounts.php'        => 'Account Browser',
-    '/release-upload.php'  => 'Upload Release',
-    '/package-new.php'     => 'New Package'
-];
-
-$GLOBALS['admin_menu'] = [
-    '/admin/'                     => 'Overview',
-    '/admin/package-maintainers.php' => 'Maintainers',
-    '/admin/category-manager.php' => 'Categories'
-];
-
 $GLOBALS['_style'] = '';
 
 function response_header($title = 'The PHP Extension Community Library', $style = false)
@@ -85,18 +73,6 @@ function response_header($title = 'The PHP Extension Community Library', $style 
         $SIDEBAR_DATA .= draw_navigation($main_menu);
         $SIDEBAR_DATA .= draw_navigation($docu_menu, 'Documentation:');
         $SIDEBAR_DATA .= draw_navigation($downloads_menu, 'Downloads:');
-
-        if ($auth->isLoggedIn()) {
-            global $developer_menu;
-
-            $SIDEBAR_DATA .= draw_navigation($developer_menu, 'Developers:');
-
-            if ($auth_user->isAdmin()) {
-                global $admin_menu;
-
-                $SIDEBAR_DATA .= draw_navigation($admin_menu, 'Administrators:');
-            }
-        }
     }
 ?>
 <!DOCTYPE html>

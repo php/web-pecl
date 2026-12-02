@@ -42,6 +42,7 @@ class Auth
     private $karma;
     private $user;
     private $tmpDir;
+    private $rejectedAsNonAdmin = false;
 
     /**
      * Class constructor with dependencies injection.
@@ -95,9 +96,11 @@ class Auth
 
         $this->user = new User($this->database, $_SESSION['PECL_USER']);
 
-        if ($this->isLoggedIn()) {
+        if ($this->isLoggedIn() && $this->user->isAdmin()) {
             return $this->user;
         }
+
+        unset($_SESSION['PECL_USER']);
 
         return $this->user = null;
     }
@@ -256,6 +259,13 @@ class Auth
             $ok = false;
         }
 
+        if ($ok && !$this->user->isAdmin()) {
+            $this->rejectedAsNonAdmin = true;
+            $this->user = null;
+
+            return false;
+        }
+
         if ($ok) {
             // Update last login time
             $sql = 'UPDATE users SET lastlogin = NOW() WHERE handle = ?';
@@ -271,6 +281,11 @@ class Auth
         $this->user = null;
 
         return false;
+    }
+
+    public function wasRejectedAsNonAdmin()
+    {
+        return $this->rejectedAsNonAdmin;
     }
 
     /**

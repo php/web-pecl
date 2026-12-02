@@ -76,14 +76,6 @@
             <?php $this->insert('menus/documentation_menu.php') ?>
 
             <?php $this->insert('menus/downloads_menu.php') ?>
-
-            <?php if ($auth->isLoggedIn()): ?>
-                <?php $this->insert('menus/developers_menu.php') ?>
-            <?php endif ?>
-
-            <?php if ($auth->isLoggedIn() && $authUser->isAdmin()): ?>
-                <?php $this->insert('menus/admin_menu.php') ?>
-            <?php endif ?>
         </td>
 
         <td class="content">

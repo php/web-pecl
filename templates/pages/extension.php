@@ -32,7 +32,7 @@
         <?php elseif ($superseded && !$unmaintained): ?>
             This package has been superseded, but is still maintained for bugs and security fixes.
         <?php elseif (!$superseded && $unmaintained): ?>
-            This package is not maintained, if you would like to take over please go to <a href="/takeover.php">this page</a>.
+            This package is not maintained.
         <?php endif ?>
 
         <?php if ($package['new_channel'] === $host): ?>

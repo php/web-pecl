@@ -31,17 +31,6 @@ The packaging and distribution system used by PECL is shared with its sister,
     <a href="/package-stats.php" class="item">Download Statistics</a><br>
 </div>
 
-<?php if (!empty($authUser) && $authUser->isAdmin()): ?>
-    <h3>Administrators</h3>
-
-    <div class="indent">
-        <a href="/admin" class="item">Overview</a><br>
-        <a href="/admin/package-maintainers.php" class="item">Maintainers</a><br>
-        <a href="/admin/category-manager.php" class="item">Categories</a><br>
-    </div>
-<?php endif ?>
-
-
 <?php $this->end('content') ?>
 
 <?php $this->start('sidebar') ?>

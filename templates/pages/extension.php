@@ -128,9 +128,6 @@
                                     &nbsp;<a href="/package-delete.php?id=<?= $this->noHtml($package['packageid']) ?>">
                                         <img src="/img/delete.gif" alt="Delete package"></a>
                                 <?php endif ?>
-                                &nbsp;[<a href="/admin/package-maintainers.php?pid=<?= $this->noHtml($package['packageid']) ?>">
-                                    Edit maintainers
-                                </a>]
                             </div>
                         </td>
                     </tr>

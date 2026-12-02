@@ -65,6 +65,16 @@ if (
     exit;
 }
 
+if ($container->get(Auth::class)->wasRejectedAsNonAdmin()) {
+    response_header('Login');
+    echo '<div class="errors">';
+    echo '<p>You can no longer log in - PECL is read only, so no new release can be uploaded.</p>';
+    echo '</div>';
+    response_footer();
+
+    exit;
+}
+
 $msg = '';
 if (isset($_POST['PECL_USER']) || isset($_POST['PECL_PW'])) {
     $msg = 'Invalid username or password.';
